@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8">
+<title>Μαθήματα Μαιευτικής Γυναικολογίας</title>
+<meta name="claude:search" content="Εκπαιδευτικό site στα ελληνικά για ειδικευόμενους μαιευτικής και γυναικολογίας. Ύλη σε 14 ενότητες πάνω σε έναν τροχό, σύντομα μαθήματα κάρτα κάρτα με περιστατικά, κάρτες επανάληψης, τεστ πολλαπλής επιλογής και σύνοψη οδηγιών ΕΜΓΕ και NICE. Κίτρινο, κοραλλί και πετρόλ. Study app, flashcards, exam prep, syllabus.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Geologica:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15121f);--ink:light-dark(#1b1830,#f3f0fa);--mut:light-dark(#5b5770,#b3adc8);--line:light-dark(#dcd8e6,#373150);--soft:light-dark(#f4f2f8,#211c31);
+--ob:light-dark(#d12d4c,#c93c59);--gy:light-dark(#0a6b7c,#14798b);--obt:light-dark(#b81f3d,#ff8fa2);--gyt:light-dark(#075b6a,#6fd3e2);--obs:light-dark(#fde9ec,#3b1c28);--gys:light-dark(#e2f3f6,#12333b);--sun:light-dark(#ffcf3f,#2f2656);--key:#ffcf3f;--ok:light-dark(#1d7a46,#6fd39a);--no:light-dark(#b3261e,#ff9a90)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Commissioner,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Geologica,Commissioner,sans-serif;line-height:1.12;margin:0 0 .5em;text-wrap:balance}h1{font-size:clamp(30px,4.6vw,50px);font-weight:800}h2{font-size:clamp(23px,2.8vw,32px);font-weight:800}h3{font-size:19px;font-weight:600}
+p{margin:0 0 .8em;max-width:68ch}a{color:inherit}button,input{font:inherit;color:inherit}
+.band{padding:clamp(24px,4vw,52px) max(16px,calc((100vw - 1200px)/2))}
+button,.btn{cursor:pointer;border:0;background:var(--soft);border-radius:12px;min-height:46px;padding:10px 18px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.go{background:var(--ink);color:var(--bg)}:focus-visible{outline:3px solid var(--gy);outline-offset:3px}
+.mut{color:var(--mut)}.sm{font-size:15px}.ob{--c:var(--ob);--ct:var(--obt);--cs:var(--obs)}.gy{--c:var(--gy);--ct:var(--gyt);--cs:var(--gys)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px 18px;align-items:center;padding:8px max(16px,calc((100vw - 1200px)/2));flex-wrap:wrap}
+header b{font:800 19px Geologica,sans-serif}header>a{text-decoration:none;padding:9px 0}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}nav a{flex:none;text-decoration:none;font-weight:600;font-size:16px;padding:9px 11px;border-radius:10px}nav a.on{background:var(--ink);color:var(--bg)}
+#q{margin-left:auto;width:210px;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 14px;font-size:16px}
+@media(max-width:860px){#q{order:2;flex:1}nav{order:3;width:100%}}
+</style>
+<header><a href="#home"><b>Μαθήματα ΜΓ</b></a><nav id="nav"></nav><input id="q" type="search" placeholder="Βρες θέμα ή οδηγία" aria-label="Αναζήτηση"></header>
+<style>
+.hero{background:var(--sun);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero svg{width:100%;height:auto;display:block}.hero a:hover path.s{opacity:.86}
+.today{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}.today a{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:var(--bg);border-radius:16px;padding:14px 16px;text-decoration:none}
+.today i{font:800 24px Geologica,sans-serif;font-style:normal;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--key);color:#1b1830}.today .ok i{background:var(--ok);color:var(--bg)}.today b{display:block;line-height:1.25}
+.today .first{background:var(--ink);color:var(--bg)}.today .first .mut{color:inherit;opacity:.8}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.mod{background:var(--cs);border-radius:18px;padding:18px;scroll-margin-top:90px}.mod h3{color:var(--ct);font-size:21px;margin-bottom:8px}.mod a{display:flex;gap:10px;align-items:center;padding:8px 0;min-height:42px;text-decoration:none;line-height:1.3}.mod a:hover span{text-decoration:underline}
+.mod a::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ct)}.mod a.d::before{background:var(--ct)}.mod em{margin-left:auto;flex:none;font:600 14px Commissioner;background:var(--c);color:#fff;border-radius:8px;padding:2px 8px}
+.head{background:var(--c);color:#fff}.head p{opacity:.95;margin:0}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px 32px}.rules h3{margin-bottom:4px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+/* παίκτης μαθήματος */
+.top{background:var(--c);color:#fff;padding-block:16px}.top h1{font-size:clamp(22px,3vw,32px);margin:4px 0 12px}.top a{color:#fff}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row .r{margin-left:auto}
+.top button{background:#fff;color:#1b1830;min-height:44px;font-size:16px}
+.seg{display:flex;gap:4px}.seg button{flex:1;padding:0;min-height:26px;background:none;border-radius:4px}.seg button::before{content:"";display:block;width:100%;height:9px;border-radius:5px;background:#ffffff59}.seg .p::before{background:#fff}.seg .n::before{background:var(--key)}
+.card{max-width:860px;margin:auto}.card.all{padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--line)}.kind{font-weight:700;color:var(--ct);margin-bottom:10px}
+.big{font:800 clamp(26px,4.2vw,44px)/1.18 Geologica,sans-serif;max-width:22ch}.story{font-size:clamp(19px,2.2vw,23px);line-height:1.5}
+.opts{display:grid;gap:10px;margin:18px 0}.opts button{justify-content:flex-start;text-align:left;border:2px solid var(--line);background:var(--bg);font-weight:500;padding:13px 16px}.opts button:not(:disabled):hover{border-color:var(--ct)}.opts button:disabled{cursor:default;opacity:1;color:var(--ink)}.opts .y{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg));font-weight:700}.opts .x{border-color:var(--no);background:color-mix(in srgb,var(--no) 12%,var(--bg))}.opts span{margin-left:auto;flex:none;font-weight:700;padding-left:10px}
+.why{background:var(--cs,var(--soft));border-radius:14px;padding:16px 18px}
+.mn{display:grid;gap:8px}.mn div{display:grid;grid-template-columns:minmax(62px,auto) 1fr;gap:16px;align-items:center}.mn b{font:800 26px Geologica,sans-serif;background:var(--c);color:#fff;border-radius:14px;min-height:56px;padding:6px 12px;display:grid;place-items:center}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:16px;padding-bottom:18px;position:relative}.steps li::before{content:counter(s);width:52px;height:52px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:800 22px Geologica,sans-serif;z-index:1}.steps li:not(:last-child)::after{content:"";position:absolute;left:24px;top:50px;bottom:0;width:4px;background:var(--cs)}.steps b{display:block;font-size:19px}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}.nums button{display:block;text-align:left;padding:16px;background:var(--cs);min-height:140px;font-weight:500;border-radius:16px}.nums strong{display:block;font:800 22px/1.2 Geologica,sans-serif;color:var(--ct);margin-top:8px}.nums small{color:var(--mut);font-size:14px}.nums .h{display:inline-block;margin-top:10px;background:var(--bg);border-radius:8px;padding:5px 12px;font-weight:600;font-size:15px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line);font-size:16px}th{font-weight:700;color:var(--ct,var(--ink))}td:first-child{font-weight:600}
+.trap{list-style:none;padding:0;margin:0;display:grid;gap:12px}.trap li{background:var(--key);color:#1b1830;border-radius:14px;padding:15px 18px;font-weight:500;font-size:18px}
+.next{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px max(16px,calc((100vw - 860px)/2));display:flex;gap:10px;justify-content:space-between}.next .go{flex:1;max-width:420px;margin-left:auto}
+.deep h2{margin-top:34px}.deep h2:first-child{margin-top:0}details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}.pts{padding-left:20px;margin:0 0 10px;max-width:78ch}.pts li{margin:9px 0}
+.cl{background:var(--key);color:transparent;border-radius:6px;padding:0 5px;min-height:0;font-weight:600;display:inline;user-select:none}.cl.o{background:none;color:var(--ct,var(--ink));padding:0}
+.fig{width:100%;height:auto;display:block}.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}.figs h3{margin:0 0 4px}
+.flash{max-width:640px;margin:0 auto;text-align:center;border-radius:24px;background:var(--cs);padding:clamp(24px,5vw,52px) 22px;min-height:300px;display:grid;align-content:center;gap:12px}.flash strong{font:800 clamp(26px,5vw,40px)/1.15 Geologica,sans-serif;color:var(--ct)}.ctr{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.gl a{display:grid;grid-template-columns:74px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline}.gl a:hover{background:var(--soft)}.gl b{font-family:Geologica}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tabs .on{background:var(--ink);color:var(--bg)}
+.exam{background:var(--ink);color:var(--bg)}.exam input{min-height:46px;border-radius:12px;border:0;padding:8px 14px;background:var(--bg);color:var(--ink);font-size:16px}
+footer{border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td[data-l]::before{content:attr(data-l);display:block;font-size:14px;font-weight:700;color:var(--ct,var(--mut))}.gl a{grid-template-columns:62px 1fr}.gl a small{grid-column:2}}
+</style>
+<main id="v" tabindex="-1" style="outline:0"><div class="band hero"><div><h1>Μαιευτική και Γυναικολογία, ένα δεκάλεπτο τη φορά</h1><p>Φορτώνει η ύλη…</p></div></div></main>
+<footer class="band"><p>Βοήθημα μελέτης για ειδικευόμενους. Δεν είναι επίσημη έκδοση της ΕΜΓΕ ή του NICE και δεν αντικαθιστά το πλήρες κείμενο. Πριν από κλινική απόφαση ανοίγεις την πρωτότυπη οδηγία: <a href="https://hsog.gr/katefthyntiries-odigies/">hsog.gr</a>, <a href="https://www.nice.org.uk/guidance">nice.org.uk</a>.</p><p>Έλεγχος καταλόγων: 25 Δεκεμβρίου 2026. Η πρόοδός σου μένει αποθηκευμένη σε αυτόν τον browser.</p></footer>
+<script src="syllabus.js"></script><script src="lessons.js"></script><script src="app.js"></script>
+</body></html>
