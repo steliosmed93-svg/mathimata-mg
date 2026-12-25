@@ -174,5 +174,5 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
  else if(a==="gt"){gt=b.dataset.i;render()}});
 addEventListener("keydown",e=>{if(!cur().startsWith("l-")||allMode||tabOf(cur().slice(2))!=="cards"||/INPUT/.test(e.target.tagName))return;const l=LES[cur().slice(2)];if(!l)return;const i=st.step[l.id]||0,n=cardsOf(l).length,j=e.key==="ArrowRight"?i+1:e.key==="ArrowLeft"?i-1:-1;if(j>=0&&j<n){st.step[l.id]=j;save();render();scrollTo(0,0)}});
 render();
-Promise.all(["emge-guidelines.json","algorithms.json","theory.json"].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([a,b,c])=>{EM=a;ALG=b;TH=Object.fromEntries(c.map(x=>[x.id,{s:x.s,x:JSON.stringify(x.s)}]));EMN=Object.fromEntries(a.map(g=>[g.n,g]))}).catch(()=>{failed=true}).finally(()=>{if(/^(l-|e-|odigies)/.test(cur())||$("#q").value){const y=scrollY;render();scrollTo(0,y)}});
+Promise.all(["emge-guidelines.json","algorithms.json","theory.json"].map(u=>fetch(u+"?v=2").then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([a,b,c])=>{EM=a;ALG=b;TH=Object.fromEntries(c.map(x=>[x.id,{s:x.s,x:JSON.stringify(x.s)}]));EMN=Object.fromEntries(a.map(g=>[g.n,g]))}).catch(()=>{failed=true}).finally(()=>{if(/^(l-|e-|odigies)/.test(cur())||$("#q").value){const y=scrollY;render();scrollTo(0,y)}});
 }
