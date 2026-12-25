@@ -15,7 +15,7 @@ const LES=Object.fromEntries(LESSONS.map(l=>[l.id,l]));
 const TOP=MODULES.flatMap(m=>m.topics.map(t=>({id:t[0],t:t[1],e:t[2],n:t[3],k:t[4]||[],m})));
 const T=Object.fromEntries(TOP.map(t=>[t.id,t])),NI=Object.fromEntries(NICE.map(n=>[n[0],{c:n[0],t:n[1],d:n[2],b:n[3]}]));
 const CARDS=LESSONS.flatMap(l=>l.nums.map((n,i)=>({k:l.id+i,l,n})));
-let EM=[],ALG=[],EMN={},failed=false;
+let EM=[],ALG=[],EMN={},TH={},failed=false,tab={};
 const nDone=ts=>ts.filter(t=>st.done[t.id]).length;
 const full=t=>LES[t.id];
 const nextLesson=()=>{const o=LESSONS.filter(l=>!st.done[l.id]);const started=o.find(l=>st.step[l.id]>0);if(started)return started;
@@ -31,14 +31,14 @@ function wheel(){
   const [x,y]=p(196,mid*rad).split(" "),rot=mid<180?mid-90:mid+90;
   out+=`<a href="#${m.id}" aria-label="${esc(m.t)}, ${nDone(ts)} από ${ts.length}"><path class="s" d="${arc(98,290,a,b)}" fill="var(--${s})"/><path d="${arc(297,318,a,b)}" fill="var(--bg)"/>${f?`<path d="${arc(297,318,a,a+(b-a)*f)}" fill="var(--ink)"/>`:""}<text x="${x}" y="${y}" transform="rotate(${rot.toFixed(1)} ${x} ${y})" text-anchor="middle" dominant-baseline="central" fill="#fff" font-family="Geologica,sans-serif" font-weight="600" font-size="${s==="ob"?25:23}">${esc(m.a)}</text></a>`})}
  return `<svg viewBox="0 0 660 660" role="group" aria-label="Τροχός της ύλης">${out}<circle cx="330" cy="330" r="90" fill="var(--bg)"/><text x="330" y="326" text-anchor="middle" font-family="Geologica,sans-serif" font-weight="800" font-size="52" fill="var(--ink)">${nDone(TOP)}</text><text x="330" y="358" text-anchor="middle" font-family="Commissioner,sans-serif" font-size="21" fill="var(--ink)">από ${TOP.length} θέματα</text></svg>`}
-const modCard=m=>{const ts=TOP.filter(t=>t.m===m);return `<section class="mod ${m.s}" id="s-${m.id}"><h3>${esc(m.t)}</h3><p class="sm mut">${nDone(ts)} από ${ts.length}</p>${ts.map(t=>`<a href="#l-${t.id}" class="${st.done[t.id]?"d":""}"><span>${esc(t.t)}</span>${full(t)?`<em>${full(t).min} λεπτά</em>`:""}</a>`).join("")}</section>`};
+const modCard=m=>{const ts=TOP.filter(t=>t.m===m);return `<section class="mod ${m.s}" id="s-${m.id}"><h3>${esc(m.t)}</h3><p class="sm mut">${nDone(ts)} από ${ts.length}</p>${ts.map(t=>`<a href="#l-${t.id}" class="${st.done[t.id]?"d":""}"><span>${esc(t.t)}</span>${full(t)?`<em>και κάρτες</em>`:""}</a>`).join("")}</section>`};
 function vHome(){
  const L=nextLesson(),d=due().length,q=st.quiz[day()]||0;
  V.innerHTML=`<div class="band hero"><div><h1>Μαιευτική και Γυναικολογία, ένα δεκάλεπτο τη φορά</h1><p>Διάλεξε κομμάτι από τον τροχό ή κάνε τα τρία βήματα της ημέρας. Μετά κλείνεις και έχεις τελειώσει.</p>
  <ol class="today"><li><a class="first" href="${L?"#l-"+L.id:"#ob"}"><i>1</i><span><b>${L?esc(L.t):"Τελείωσες όλα τα πλήρη μαθήματα"}</b><span class="mut sm">${L?SIDE[T[L.id].m.s]+", "+L.min+" λεπτά":"Συνέχισε με τα υπόλοιπα θέματα"}</span></span><b>${L&&st.step[L.id]?"Συνέχεια":"Ξεκίνα"}</b></a></li>
  <li><a href="#kartes"><i>2</i><span><b>Κάρτες αριθμών</b><span class="mut sm">${d?d+" περιμένουν σήμερα":nDone(LESSONS)?"Καμία για σήμερα":"Ανοίγουν μετά το πρώτο μάθημα"}</span></span></a></li>
  <li class="${q>=5?"ok":""}"><a href="#test"><i>3</i><span><b>5 ερωτήσεις ανάμεικτες</b><span class="mut sm">${q?q+" σήμερα":"Μαιευτική και γυναικολογία μαζί"}</span></span></a></li></ol></div>${wheel()}</div>
- <div class="band"><h2>Γιατί μένει στο μυαλό</h2><div class="rules"><div><h3>Μία κάρτα στην οθόνη</h3><p>Δεν βλέπεις ποτέ τοίχο κειμένου. Κάθε κάρτα λέει ένα πράγμα.</p></div><div><h3>Πρώτα ο ασθενής</h3><p>Ξεκινάς με περιστατικό και απαντάς πριν διαβάσεις. Το λάθος σε κάνει να το θυμάσαι.</p></div><div><h3>Ίδια σειρά πάντα</h3><p>Περιστατικό, ιδέα, κόλπο μνήμης, βήματα, αριθμοί, διαφορές, παγίδες, τεστ.</p></div><div><h3>Επιστρέφει μόνο του</h3><p>Οι αριθμοί ξαναέρχονται μετά από 1, 3, 7, 16 και 35 ημέρες.</p></div></div></div>
+ <div class="band"><h2>Γιατί μένει στο μυαλό</h2><div class="rules"><div><h3>Θεωρία σε μικρά κομμάτια</h3><p>Κάθε θέμα χωρίζεται σε σύντομες ενότητες με πίνακες. Μετά έρχονται κάρτες που λένε ένα πράγμα η καθεμία.</p></div><div><h3>Πάντα με ασθενή</h3><p>Κάθε θέμα τελειώνει με παράδειγμα, και οι κάρτες αρχίζουν με περιστατικό που απαντάς μόνος σου.</p></div><div><h3>Ίδια σειρά πάντα</h3><p>Θεωρία, κάρτες, οδηγίες. Μέσα στις κάρτες: περιστατικό, ιδέα, κόλπο μνήμης, βήματα, αριθμοί, παγίδες, τεστ.</p></div><div><h3>Επιστρέφει μόνο του</h3><p>Οι αριθμοί ξαναέρχονται μετά από 1, 3, 7, 16 και 35 ημέρες.</p></div></div></div>
  ${plan()}
  <div class="band"><h2>Τα ${LESSONS.length} πλήρη μαθήματα</h2><div class="mods">${["ob","gy"].map(s=>`<section class="mod ${s}"><h3>${SIDE[s]}</h3>${LESSONS.filter(l=>T[l.id].m.s===s).map(l=>`<a href="#l-${l.id}" class="${st.done[l.id]?"d":""}"><span>${esc(l.t)}</span><em>${l.min} λεπτά</em></a>`).join("")}</section>`).join("")}</div></div>`}
 function plan(){
@@ -46,7 +46,7 @@ function plan(){
  if(st.exam){const [y,mo,d]=st.exam.split("-").map(Number),n=new Date(),days=Math.round((new Date(y,mo-1,d)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5),left=TOP.length-nDone(TOP);
   if(days<0)m="Η ημερομηνία πέρασε. Βάλε την επόμενη.";else if(days<14)m=`Σε ${days} ημέρες. Τώρα μόνο κάρτες, τεστ και παγίδες, όχι νέα ύλη.`;else{const w=Math.max(1,Math.floor((days-14)/7));m=`${days} ημέρες. Με ${Math.ceil(left/w)} θέματα την εβδομάδα τελειώνεις και σου μένουν 2 εβδομάδες μόνο για επανάληψη.`}}
  return `<div class="band exam"><div class="row"><div><h2>Πότε δίνεις εξετάσεις;</h2><p id="pm" style="margin:0">${m}</p></div><input class="r" type="date" id="exam" aria-label="Ημερομηνία εξετάσεων" value="${esc(st.exam)}"></div></div>`}
-function vSide(s,mid){V.innerHTML=`<div class="band head ${s}"><h1>${SIDE[s]}</h1><p>${nDone(TOP.filter(t=>t.m.s===s))} από ${TOP.filter(t=>t.m.s===s).length} θέματα. Όσα γράφουν λεπτά είναι πλήρη μαθήματα. Τα υπόλοιπα έχουν σημεία-κλειδιά και τις οδηγίες τους.</p></div><div class="band mods">${MODULES.filter(m=>m.s===s).map(modCard).join("")}</div>`;
+function vSide(s,mid){V.innerHTML=`<div class="band head ${s}"><h1>${SIDE[s]}</h1><p>${nDone(TOP.filter(t=>t.m.s===s))} από ${TOP.filter(t=>t.m.s===s).length} θέματα. Κάθε θέμα έχει θεωρία και τις οδηγίες του. Όσα γράφουν «και κάρτες» έχουν επιπλέον μάθημα με περιστατικό και τεστ.</p></div><div class="band mods">${MODULES.filter(m=>m.s===s).map(modCard).join("")}</div>`;
  if(mid){const e=$("#s-"+mid);if(e)e.scrollIntoView()}}
 // κρυμμένοι αριθμοί
 const NUM=/(?:[≥≤<>~×]\s?)?\d+(?:[.,]\d+)*(?:\+\d)?(?:\s?[–-]\s?\d+(?:[.,]\d+)*(?:\+\d)?)?(?:\s?(?:mg\/dl|mg\/kg|mg|g\/dl|mmol\/l|μg|mcg|IU|ml|cm|mm|bpm|kg|g|%|εβδομάδες|εβδ\.|ημέρες|ώρες|λεπτά|μήνες|έτη|ετών)(?![\p{L}]))?/gu;
@@ -60,8 +60,8 @@ function emge(n,open){const g=EMN[n];if(!g)return failed?`<p>Η οδηγία Ε�
  ${g.rx.length?`<details><summary>Φάρμακα και δόσεις, ΕΜΓΕ ${esc(g.n)}</summary>${tbl(["Φάρμακο","Κατηγορία","Ένδειξη","Δόση"],g.rx)}</details>`:""}
  ${g.stg.map(s=>`<details><summary>Σταδιοποίηση ${esc(s.name)}</summary><p class="sm mut">${esc(s.src||"")}. ${esc(s.note||"")}</p>${s.groups.map(x=>`<h3 style="margin-top:14px">${esc(x.h)}</h3>${tbl(["Στάδιο","Τι σημαίνει"],x.rows.map(r=>r.slice(0,2)))}`).join("")}</details>`).join("")}`}
 const nice=(c,open)=>{const n=NI[c];return `<details ${open?"open":""}><summary>NICE ${n.c}. ${esc(n.t)} (${esc(n.d)})</summary>${n.b.length?pts(n.b):`<p class="mut">Είναι στην ύλη, αλλά η σύνοψή της δεν έχει γραφτεί ακόμη.</p>`}<p><a href="https://www.nice.org.uk/guidance/${c.toLowerCase()}">Πλήρες κείμενο στο NICE</a></p></details>`};
-const deep=t=>{const F=ALG.filter(f=>f.refs.some(r=>t.e.includes(r))&&(t.e.includes(f.refs[0])));return `<div class="band deep ${t.m.s}" id="deep"><div class="card" style="max-width:960px"><div class="row" style="margin-bottom:16px"><h2 style="margin:0">${full(t)?"Εμβάθυνση στις οδηγίες":"Τι λένε οι οδηγίες"}</h2><button class="r" data-a="hide" aria-pressed="${hide}">${hide?"Δείξε τους αριθμούς":"Κρύψε τους αριθμούς"}</button></div>${hide?`<p>Πες τον αριθμό από μέσα σου και μετά πάτα το κίτρινο.</p>`:""}
- ${t.k.length?`<h3>Σημεία-κλειδιά</h3>${pts(t.k)}<p class="sm mut">Γενική γνώση ειδικότητας, όχι σύσταση οδηγίας.</p>`:""}${F.map(algo).join("")}${t.e.map((n,i)=>emge(n,!full(t)&&i<2)).join("")}${t.n.map((c,i)=>nice(c,!full(t)&&i<2)).join("")}${!t.e.length?`<p class="sm mut" style="margin-top:12px">Στον κατάλογο της ΕΜΓΕ δεν βρέθηκε ειδική οδηγία για αυτό το θέμα.</p>`:""}</div></div>`};
+const deep=t=>{const F=ALG.filter(f=>f.refs.some(r=>t.e.includes(r))&&(t.e.includes(f.refs[0])));return `<div class="band deep ${t.m.s}" id="deep"><div class="card" style="max-width:960px"><div class="row" style="margin-bottom:16px"><h2 style="margin:0">Τι λένε οι οδηγίες</h2><button class="r" data-a="hide" aria-pressed="${hide}">${hide?"Δείξε τους αριθμούς":"Κρύψε τους αριθμούς"}</button></div>${hide?`<p>Πες τον αριθμό από μέσα σου και μετά πάτα το κίτρινο.</p>`:""}
+ ${t.k.length?`<h3>Σημεία-κλειδιά</h3>${pts(t.k)}<p class="sm mut">Γενική γνώση ειδικότητας, όχι σύσταση οδηγίας.</p>`:""}${F.map(algo).join("")}${t.e.map((n,i)=>emge(n,i<2)).join("")}${t.n.map((c,i)=>nice(c,i<2)).join("")}${!t.e.length?`<p class="sm mut" style="margin-top:12px">Στον κατάλογο της ΕΜΓΕ δεν βρέθηκε ειδική οδηγία για αυτό το θέμα.</p>`:""}</div></div>`};
 // σχήματα
 const FIG={
 ctg(){const W=340,line=f=>{let d="";for(let x=0;x<=W;x+=2)d+=(x?"L":"M")+x+" "+f(x).toFixed(1);return d};
@@ -94,13 +94,24 @@ const cardsOf=l=>[["Περιστατικό",()=>question(l.cs,l.id+"-c",l.cs.p)]
  ["Πες το με μια ανάσα",()=>`<p class="big" style="max-width:30ch;font-size:clamp(23px,3.2vw,34px)">${esc(l.say)}</p><p>Κλείσε τα μάτια και πες το δυνατά, χωρίς να κοιτάς.</p>`]];
 let allMode=false,timer=0,left=0;
 const clock=()=>left>0?Math.floor(left/60)+":"+String(left%60).padStart(2,"0"):"Χρονόμετρο 10΄";
-function vTopic(id){const t=T[id];if(!t)return vHome();const l=full(t),s=t.m.s;
- if(!l){V.innerHTML=`<div class="band top ${s}"><a href="#${t.m.id}">${SIDE[s]}, ${esc(t.m.t)}</a><h1>${esc(t.t)}</h1><button data-a="done" data-id="${id}">${st.done[id]?"Το έχεις διαβάσει":"Το διάβασα"}</button></div>${deep(t)}`;return}
- const cs=cardsOf(l),i=Math.min(st.step[id]||0,cs.length-1),end=i===cs.length-1;
- V.innerHTML=`<div class="band top ${s}"><div class="row"><a href="#${t.m.id}">${SIDE[s]}, ${esc(t.m.t)}</a><button class="r" data-a="timer" id="clk">${clock()}</button><button data-a="all">${allMode?"Κάρτα κάρτα":"Όλο σε μία σελίδα"}</button></div><h1>${esc(l.t)}</h1>${allMode?"":`<div class="seg">${cs.map((c,j)=>`<button data-a="to" data-i="${j}" aria-label="${esc(c[0])}" class="${j<i?"p":j===i?"n":""}"></button>`).join("")}</div>`}</div>
- <div class="band ${s}">${allMode?cs.map(c=>`<section class="card all"><p class="kind">${c[0]}</p>${c[1]()}</section>`).join("")+`<div class="card"><button class="go" data-a="done" data-id="${id}">${st.done[id]?"Ολοκληρωμένο":"Το τελείωσα"}</button></div>`:`<section class="card"><p class="kind">${cs[i][0]}</p>${cs[i][1]()}</section>`}</div>
- ${allMode?"":`<div class="next">${i?`<button data-a="to" data-i="${i-1}">Πίσω</button>`:""}${end?`<button class="go" data-a="done" data-id="${id}">${st.done[id]?"Ολοκληρωμένο":"Το τελείωσα"}</button>`:`<button class="go" data-a="to" data-i="${i+1}">Επόμενο: ${esc(cs[i+1][0])}</button>`}</div>`}
- ${allMode||end?deep(t):""}`}
+const tabOf=id=>tab[id]||(LES[id]&&st.step[id]>0?"cards":"theory");
+const theory=t=>{const d=TH[t.id];if(!d)return `<div class="band"><p>${failed?"Δεν φόρτωσε η θεωρία. Ανανέωσε τη σελίδα.":"Φορτώνει η θεωρία…"}</p></div>`;
+ const block=b=>b[0]==="p"?`<p>${cloze(b[1])}</p>`:b[0]==="l"?`<ul class="pts">${b[1].map(x=>`<li>${cloze(x)}</li>`).join("")}</ul>`:b[0]==="x"?`<p class="pearl"><b>Κράτα αυτό.</b> ${cloze(b[1])}</p>`
+  :`<table class="stack"><thead><tr>${b[1].map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${b[2].map(r=>`<tr>${r.map((c,i)=>`<td${i&&b[1][i]?` data-l="${esc(b[1][i])}"`:""}>${i?cloze(c):esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+ const min=Math.max(2,Math.round(d.x.split(/\s+/).length/90));
+ return `<div class="band theory ${t.m.s}"><div class="card" style="max-width:900px"><div class="row"><p class="mut" style="margin:0">Περίπου ${min} λεπτά, ${d.s.length} κομμάτια</p><button class="r" data-a="hide" aria-pressed="${hide}">${hide?"Δείξε τους αριθμούς":"Κρύψε τους αριθμούς"}</button></div>
+ <div class="toc">${d.s.map((x,i)=>`<button data-a="sec" data-i="${i}">${esc(x[0])}</button>`).join("")}</div>
+ ${d.s.map((x,i)=>`<section id="t-${i}" class="${x[0].startsWith("Παράδειγμα")?"exm":""}"><h2>${esc(x[0])}</h2>${x[1].map(block).join("")}</section>`).join("")}
+ <p class="sm mut">Η θεωρία είναι γενική γνώση της ειδικότητας γραμμένη για μελέτη. Όπου γράφει ΕΜΓΕ ή NICE, το πρωτότυπο είναι στην καρτέλα «Οδηγίες».</p>
+ <div class="row" style="margin-top:20px"><button class="go" data-a="tab" data-i="${LES[t.id]?"cards":"guide"}">${LES[t.id]?"Συνέχισε με κάρτες και τεστ":"Συνέχισε με τις οδηγίες"}</button></div></div></div>`};
+function vTopic(id){const t=T[id];if(!t)return vHome();const l=full(t),s=t.m.s,w=tabOf(id),cards=w==="cards"&&l;
+ const cs=l?cardsOf(l):[],i=Math.min(st.step[id]||0,Math.max(0,cs.length-1)),end=i===cs.length-1;
+ const doneB=`<button class="go" data-a="done" data-id="${id}">${st.done[id]?"Ολοκληρωμένο":"Το τελείωσα"}</button>`;
+ V.innerHTML=`<div class="band top ${s}"><div class="row"><a href="#${t.m.id}">${SIDE[s]}, ${esc(t.m.t)}</a>${cards?`<button class="r" data-a="timer" id="clk">${clock()}</button><button data-a="all">${allMode?"Κάρτα κάρτα":"Όλο σε μία σελίδα"}</button>`:`<button class="r" data-a="done" data-id="${id}">${st.done[id]?"Το έχεις διαβάσει":"Το διάβασα"}</button>`}</div><h1>${esc(t.t)}</h1>
+ <div class="ttabs">${[["theory","Θεωρία"],...(l?[["cards","Κάρτες και τεστ"]]:[]),["guide","Οδηγίες"]].map(([k,x])=>`<button data-a="tab" data-i="${k}" class="${w===k?"on":""}" aria-pressed="${w===k}">${x}</button>`).join("")}</div>
+ ${cards&&!allMode?`<div class="seg">${cs.map((c,j)=>`<button data-a="to" data-i="${j}" aria-label="${esc(c[0])}" class="${j<i?"p":j===i?"n":""}"></button>`).join("")}</div>`:""}</div>
+ ${w==="theory"?theory(t):w==="guide"?deep(t):`<div class="band ${s}">${allMode?cs.map(c=>`<section class="card all"><p class="kind">${c[0]}</p>${c[1]()}</section>`).join("")+`<div class="card">${doneB}</div>`:`<section class="card"><p class="kind">${cs[i][0]}</p>${cs[i][1]()}</section>`}</div>
+ ${allMode?"":`<div class="next">${i?`<button data-a="to" data-i="${i-1}">Πίσω</button>`:""}${end?doneB:`<button class="go" data-a="to" data-i="${i+1}">Επόμενο: ${esc(cs[i+1][0])}</button>`}</div>`}`}`}
 // κάρτες
 let deck=null,flip=false,free=false,seen=0;
 const GAP=[1,3,7,16,35];
@@ -125,7 +136,7 @@ function vGuides(){const cur=EM.filter(g=>!g.old),old=EM.filter(g=>g.old);
  :EM.length?Object.keys(CAT).map(c=>`<h2 style="margin-top:28px">${CAT[c]}</h2><div class="gl">${cur.filter(g=>g.c===c).map(g=>`<a href="#e-${EM.indexOf(g)}"><b>Νο ${esc(g.n)}</b><span>${esc(g.t)}</span><small class="mut">${esc(g.d)}</small></a>`).join("")}</div>`).join("")+`<details style="margin-top:24px"><summary>${old.length} παλαιότερες οδηγίες που έχουν αντικατασταθεί</summary><ul class="pts">${old.map(g=>`<li>Νο ${esc(g.n)}. ${esc(g.t)}</li>`).join("")}</ul></details>`:`<p>${failed?"Δεν φόρτωσαν οι οδηγίες. Ανανέωσε τη σελίδα.":"Φορτώνει…"}</p>`}</div>`}
 function vGuide(k,html,ts){V.innerHTML=`<div class="band deep gy"><div class="card" style="max-width:960px"><div class="row" style="margin-bottom:16px"><a href="#odigies">Όλες οι οδηγίες</a><button class="r" data-a="hide" aria-pressed="${hide}">${hide?"Δείξε τους αριθμούς":"Κρύψε τους αριθμούς"}</button></div>${html}<h2>Σε ποια θέματα τη συναντάς</h2><div class="mods">${ts.map(t=>`<div class="mod ${t.m.s}"><a href="#l-${t.id}" class="${st.done[t.id]?"d":""}"><span>${esc(t.t)}</span>${full(t)?`<em>${full(t).min} λεπτά</em>`:""}</a></div>`).join("")}</div></div></div>`}
 function vSearch(q){const w=norm(q).split(/\s+/).filter(Boolean),hit=s=>{const n=norm(s);return w.every(x=>n.includes(x))};
- const ts=TOP.filter(t=>hit([t.t,t.m.t,t.k.join(" "),full(t)?JSON.stringify([full(t).steps,full(t).nums,full(t).mn]):""].join(" "))),gs=EM.filter(g=>!g.old&&hit([g.n,g.t,g.b.join(" "),g.rx.flat().join(" ")].join(" "))),ns=NICE.filter(n=>hit(n[0]+" "+n[1]+" "+n[3].join(" ")));
+ const ts=TOP.filter(t=>hit([t.t,t.m.t,t.k.join(" "),TH[t.id]?TH[t.id].x:"",full(t)?JSON.stringify([full(t).steps,full(t).nums,full(t).mn]):""].join(" "))),gs=EM.filter(g=>!g.old&&hit([g.n,g.t,g.b.join(" "),g.rx.flat().join(" ")].join(" "))),ns=NICE.filter(n=>hit(n[0]+" "+n[1]+" "+n[3].join(" ")));
  V.innerHTML=`<div class="band"><h1>Αναζήτηση</h1>${ts.length+gs.length+ns.length?"":`<p>Δεν βρέθηκε κάτι για «${esc(q)}». Δοκίμασε άλλη λέξη, π.χ. «ωκυτοκίνη» ή «76».</p>`}<div class="gl">${ts.map(t=>`<a href="#l-${t.id}"><b>${full(t)?"Μάθημα":"Θέμα"}</b><span>${esc(t.t)}</span><small class="mut">${SIDE[t.m.s]}</small></a>`).join("")}${gs.map(g=>`<a href="#e-${EM.indexOf(g)}"><b>Νο ${esc(g.n)}</b><span>${esc(g.t)}</span><small class="mut">ΕΜΓΕ</small></a>`).join("")}${ns.map(n=>`<a href="#n-${n[0].toLowerCase()}"><b>${n[0]}</b><span>${esc(n[1])}</span><small class="mut">NICE</small></a>`).join("")}</div></div>`}
 // δρομολόγηση
 const NAVS=[["home","Σήμερα"],["ob","Μαιευτική"],["gy","Γυναικολογία"],["kartes","Κάρτες"],["test","Τεστ"],["odigies","Οδηγίες"]];
@@ -144,12 +155,14 @@ addEventListener("hashchange",go);
 $("#q").addEventListener("input",render);
 document.addEventListener("change",e=>{if(e.target.id==="exam"){st.exam=e.target.value;save();const b=e.target.closest(".exam"),d=document.createElement("div");d.innerHTML=plan();$("#pm").textContent=d.querySelector("#pm").textContent}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=cur().slice(2);
- if(a==="to"){st.step[id]=+b.dataset.i;save();render();scrollTo(0,0);V.focus({preventScroll:true})}
+ if(a==="to"){tab[id]="cards";st.step[id]=+b.dataset.i;save();render();scrollTo(0,0);V.focus({preventScroll:true})}
  else if(a==="ans"){const s=ord.get(b.dataset.k);if(s.p!==null)return;s.p=+b.dataset.i;const y=scrollY;if(test&&cur()==="test"){const ok=s.p===0;test.ok+=ok;test.r.push({ok,l:test.q[test.i].l});st.quiz={[day()]:(st.quiz[day()]||0)+1};save()}render();scrollTo(0,y);const w=$(".why");if(w&&!allMode)w.scrollIntoView({block:"nearest"})}
  else if(a==="num"){b.querySelectorAll("[hidden]").forEach(x=>x.hidden=false);const h=b.querySelector(".h");if(h)h.remove()}
  else if(a==="cl")b.classList.toggle("o");
+ else if(a==="tab"){tab[id]=b.dataset.i;render();scrollTo(0,0);V.focus({preventScroll:true})}
+ else if(a==="sec"){const e=$("#t-"+b.dataset.i);if(e)e.scrollIntoView()}
  else if(a==="hide"){hide=!hide;const y=scrollY;render();scrollTo(0,y)}
- else if(a==="done"){const k=b.dataset.id;if(st.done[k]&&!full(T[k]))delete st.done[k];else st.done[k]=st.done[k]||day();if(full(T[k])){st.step[k]=0;save();location.hash="kartes"}else{save();render()}}
+ else if(a==="done"){const k=b.dataset.id;const c=tabOf(k)==="cards";if(st.done[k]&&!c)delete st.done[k];else st.done[k]=st.done[k]||day();if(c){tab[k]="theory";st.step[k]=0;save();location.hash="kartes"}else{save();render()}}
  else if(a==="all"){allMode=!allMode;render();scrollTo(0,0)}
  else if(a==="timer"){if(timer){clearInterval(timer);timer=0;left=0}else{left=600;timer=setInterval(()=>{left--;const c=$("#clk");if(left<=0){clearInterval(timer);timer=0;if(c)c.textContent="Τέλος. Διάλειμμα."}else if(c)c.textContent=clock()},1000)}b.textContent=clock()}
  else if(a==="flip"){flip=true;render()}
@@ -159,7 +172,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
  else if(a==="again"){newTest();render();scrollTo(0,0)}
  else if(a==="side"){side=b.dataset.i;newTest();render()}
  else if(a==="gt"){gt=b.dataset.i;render()}});
-addEventListener("keydown",e=>{if(!cur().startsWith("l-")||allMode||/INPUT/.test(e.target.tagName))return;const l=LES[cur().slice(2)];if(!l)return;const i=st.step[l.id]||0,n=cardsOf(l).length,j=e.key==="ArrowRight"?i+1:e.key==="ArrowLeft"?i-1:-1;if(j>=0&&j<n){st.step[l.id]=j;save();render();scrollTo(0,0)}});
+addEventListener("keydown",e=>{if(!cur().startsWith("l-")||allMode||tabOf(cur().slice(2))!=="cards"||/INPUT/.test(e.target.tagName))return;const l=LES[cur().slice(2)];if(!l)return;const i=st.step[l.id]||0,n=cardsOf(l).length,j=e.key==="ArrowRight"?i+1:e.key==="ArrowLeft"?i-1:-1;if(j>=0&&j<n){st.step[l.id]=j;save();render();scrollTo(0,0)}});
 render();
-Promise.all(["emge-guidelines.json","algorithms.json"].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([a,b])=>{EM=a;ALG=b;EMN=Object.fromEntries(a.map(g=>[g.n,g]))}).catch(()=>{failed=true}).finally(()=>{if(/^(l-|e-|odigies)/.test(cur())||$("#q").value){const y=scrollY;render();scrollTo(0,y)}});
+Promise.all(["emge-guidelines.json","algorithms.json","theory.json"].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([a,b,c])=>{EM=a;ALG=b;TH=Object.fromEntries(c.map(x=>[x.id,{s:x.s,x:JSON.stringify(x.s)}]));EMN=Object.fromEntries(a.map(g=>[g.n,g]))}).catch(()=>{failed=true}).finally(()=>{if(/^(l-|e-|odigies)/.test(cur())||$("#q").value){const y=scrollY;render();scrollTo(0,y)}});
 }
